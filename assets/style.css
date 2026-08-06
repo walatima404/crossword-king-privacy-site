@@ -1,0 +1,262 @@
+/* Cross-Word King — site styles
+   Palette drawn from the game logo: deep royal purple, warm gold, parchment cream. */
+
+:root {
+  --ink: #16101f;              /* near-black plum, page background */
+  --panel: #221731;            /* card / panel background */
+  --panel-line: #3a2a52;       /* hairline borders on panels */
+  --purple: #4a2d78;           /* mid royal purple accent */
+  --gold: #e0a63c;             /* primary gold accent (headings, links) */
+  --gold-bright: #f6c860;      /* hover / emphasis gold */
+  --cream: #f2ead9;            /* body text, warm off-white */
+  --cream-dim: #c9beac;        /* secondary text */
+  --rule: rgba(224, 166, 60, 0.25);
+  --radius: 14px;
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --display: Georgia, "Iowan Old Style", serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(120% 140% at 50% -10%, #2a1c3f 0%, var(--ink) 55%);
+  color: var(--cream);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--gold); text-decoration-color: rgba(224,166,60,0.4); text-underline-offset: 3px; }
+a:hover, a:focus-visible { color: var(--gold-bright); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Header / crest ---------- */
+
+.crest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 56px 24px 28px;
+}
+
+.crest img {
+  width: 168px;
+  height: auto;
+  filter: drop-shadow(0 10px 24px rgba(0,0,0,0.45));
+  margin-bottom: 10px;
+}
+
+.crest .tag {
+  font-family: var(--display);
+  font-style: italic;
+  color: var(--cream-dim);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+.crown-rule {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rule) 20%, var(--rule) 80%, transparent);
+}
+
+/* ---------- Hero (index page) ---------- */
+
+.hero {
+  text-align: center;
+  padding: 12px 24px 8px;
+}
+
+.hero h1 {
+  font-family: var(--display);
+  font-size: clamp(2rem, 5vw, 2.9rem);
+  color: var(--gold);
+  margin: 0 0 10px;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 0 rgba(0,0,0,0.3);
+}
+
+.hero p.lede {
+  color: var(--cream-dim);
+  max-width: 46ch;
+  margin: 0 auto;
+  font-size: 1.05rem;
+}
+
+/* ---------- Cards / link list ---------- */
+
+.card-grid {
+  display: grid;
+  gap: 16px;
+  padding: 36px 0 64px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(180deg, var(--panel), #1c1329);
+  border: 1px solid var(--panel-line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  text-decoration: none;
+  color: var(--cream);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.card:hover, .card:focus-visible {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.card .glyph {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: var(--gold-bright);
+}
+
+.card .meta { flex: 1 1 auto; }
+
+.card .meta h2 {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  margin: 0 0 4px;
+  color: var(--gold);
+}
+
+.card .meta p {
+  margin: 0;
+  color: var(--cream-dim);
+  font-size: 0.95rem;
+}
+
+.card .arrow {
+  color: var(--cream-dim);
+  font-size: 1.1rem;
+}
+
+/* ---------- Document (policy / terms pages) ---------- */
+
+.doc {
+  padding: 8px 0 80px;
+}
+
+.doc .updated {
+  color: var(--cream-dim);
+  font-size: 0.9rem;
+  font-style: italic;
+  text-align: center;
+  margin: 0 0 40px;
+}
+
+.doc h1 {
+  font-family: var(--display);
+  color: var(--gold);
+  font-size: clamp(1.7rem, 4vw, 2.2rem);
+  text-align: center;
+  margin: 0 0 6px;
+}
+
+.doc-panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: var(--radius);
+  padding: 8px 32px 24px;
+}
+
+.doc-panel h2 {
+  font-family: var(--display);
+  color: var(--gold-bright);
+  font-size: 1.25rem;
+  margin: 32px 0 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+.doc-panel section:first-of-type h2 { border-top: none; padding-top: 0; }
+
+.doc-panel h3 {
+  font-family: var(--serif);
+  color: var(--cream);
+  font-size: 1.02rem;
+  margin: 18px 0 6px;
+}
+
+.doc-panel p { color: var(--cream); }
+.doc-panel ul { color: var(--cream); padding-left: 1.3em; }
+.doc-panel li { margin: 4px 0; }
+.doc-panel strong { color: var(--gold-bright); }
+
+.contact-box {
+  margin-top: 10px;
+  border: 1px dashed var(--rule);
+  border-radius: 10px;
+  padding: 14px 18px;
+  background: rgba(224,166,60,0.05);
+}
+
+/* ---------- Back link ---------- */
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 28px 0 0;
+  font-size: 0.92rem;
+  color: var(--cream-dim);
+  text-decoration: none;
+}
+.back-link:hover { color: var(--gold-bright); }
+
+/* ---------- Footer ---------- */
+
+footer {
+  text-align: center;
+  padding: 32px 24px 56px;
+  color: var(--cream-dim);
+  font-size: 0.85rem;
+}
+
+footer nav {
+  margin-bottom: 10px;
+}
+
+footer nav a {
+  margin: 0 10px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .crest img { width: 132px; }
+  .doc-panel { padding: 4px 20px 18px; }
+  .card { padding: 16px; gap: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card { transition: none; }
+}
